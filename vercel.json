@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "survey-app/build/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend/server.js"
+    },
+    {
+      "src": "/health",
+      "dest": "backend/server.js"
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "survey-app/build/static/$1"
+    },
+    {
+      "src": "/manifest.json",
+      "dest": "survey-app/build/manifest.json"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "survey-app/build/favicon.ico"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "survey-app/build/robots.txt"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "survey-app/build/index.html"
+    }
+  ]
+}
